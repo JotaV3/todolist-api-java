@@ -53,8 +53,7 @@ public class UserControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(user.getId()))
                 .andExpect(jsonPath("$.name").value(user.getName()))
-                .andExpect(jsonPath("$.email").value(user.getEmail()))
-                .andExpect(jsonPath("$.phone").value(user.getPhone()));
+                .andExpect(jsonPath("$.email").value(user.getEmail()));
     }
 
     @Test
@@ -78,7 +77,6 @@ public class UserControllerTest {
         UserRequestDTO dto = new UserRequestDTO(
                 "João",
                 email,
-                "41241",
                 "12345678"
         );
 

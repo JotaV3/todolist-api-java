@@ -78,8 +78,7 @@ public class TaskControllerTest {
                 .andExpect(jsonPath("$.taskStatus").value(TaskStatus.valueOf(2).toString()))
                 .andExpect(jsonPath("$.user.id").value(user.getId()))
                 .andExpect(jsonPath("$.user.name").value(user.getName()))
-                .andExpect(jsonPath("$.user.email").value(user.getEmail()))
-                .andExpect(jsonPath("$.user.phone").value(user.getPhone()));
+                .andExpect(jsonPath("$.user.email").value(user.getEmail()));
 
         TaskResponseDTO responseDTO = objectMapper.readValue(
                 result.andReturn()
@@ -133,7 +132,6 @@ public class TaskControllerTest {
                 null,
                 "João",
                 "joao" + UUID.randomUUID() + "@gmail.com",
-                "41241",
                 "12345678"
         );
 
