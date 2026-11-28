@@ -14,10 +14,6 @@ public record UserRequestDTO(
     @Size(max = 255, message = "Email must have at most 255 characters.")
     String email,
 
-    @NotBlank(message = "Phone is required.")
-    @Size(max = 20, message = "Phone must have at most 20 characters.")
-    String phone,
-
     @NotBlank(message = "Password is required.")
     @Size(min = 8, max = 100,
             message = "Password must have between 8 and 100 characters.")
