@@ -1,5 +1,6 @@
 package com.jotave.todolist.api.controllers;
 
+import com.jotave.todolist.api.dtos.request.AuthLoginRequestDTO;
 import com.jotave.todolist.api.dtos.request.UserRequestDTO;
 import com.jotave.todolist.api.dtos.response.AuthResponseDTO;
 import com.jotave.todolist.application.services.AuthService;
@@ -19,6 +20,11 @@ public class AuthController {
 
     @Autowired
     AuthService service;
+
+    @PostMapping("/login")
+    public AuthResponseDTO login(@Valid @RequestBody AuthLoginRequestDTO dto){
+        return service.login(dto);
+    }
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponseDTO> register(@Valid @RequestBody UserRequestDTO dto){
