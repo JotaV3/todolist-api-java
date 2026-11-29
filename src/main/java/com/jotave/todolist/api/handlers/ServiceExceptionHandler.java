@@ -2,6 +2,7 @@ package com.jotave.todolist.api.handlers;
 
 import com.jotave.todolist.application.exceptions.DatabaseException;
 import com.jotave.todolist.application.exceptions.ResourceNotFoundException;
+import com.jotave.todolist.application.exceptions.UnauthorizedException;
 import com.jotave.todolist.application.exceptions.ValidationException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -11,6 +12,22 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class ServiceExceptionHandler {
+
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<StandardError> handleUnauthorizedException(
+            UnauthorizedException e,
+            HttpServletRequest request
+    ){
+        HttpStatus status = HttpStatus.UNAUTHORIZED;
+
+        StandardError standardError = new StandardError(
+                status.value(),
+                e.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.status(status).body(standardError);
+    }
 
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<ValidationError> handleValidationException(
