@@ -44,8 +44,9 @@ public class AuthService {
 
     public AuthResponseDTO register(UserRequestDTO dto){
         // check if the email exists
-        userRepository.findByEmail(dto.email())
-                .orElseThrow(() -> new UnauthorizedException("Email already exists."));
+        if(userRepository.existsByEmail(dto.email())){
+            throw new UnauthorizedException("E-mail already registered.");
+        }
 
         User user = userService.save(dto);
 
