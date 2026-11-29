@@ -4,15 +4,12 @@ import com.jotave.todolist.api.dtos.request.AuthLoginRequestDTO;
 import com.jotave.todolist.api.dtos.request.UserRequestDTO;
 import com.jotave.todolist.api.dtos.response.AuthResponseDTO;
 import com.jotave.todolist.application.exceptions.UnauthorizedException;
-import com.jotave.todolist.application.exceptions.ValidationException;
-import com.jotave.todolist.application.validations.InvalidField;
 import com.jotave.todolist.infra.repositories.UserRepository;
 import com.jotave.todolist.model.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 
 @Service
 public class AuthService {
