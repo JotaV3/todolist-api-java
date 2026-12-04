@@ -4,6 +4,9 @@ import com.jotave.todolist.api.dtos.request.AuthLoginRequestDTO;
 import com.jotave.todolist.api.dtos.request.UserRequestDTO;
 import com.jotave.todolist.api.dtos.response.AuthResponseDTO;
 import com.jotave.todolist.application.exceptions.UnauthorizedException;
+import com.jotave.todolist.application.exceptions.ValidationException;
+import com.jotave.todolist.application.validations.AuthValidator;
+import com.jotave.todolist.application.validations.ValidatorResult;
 import com.jotave.todolist.infra.repositories.UserRepository;
 import com.jotave.todolist.model.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,8 +17,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class AuthService {
 
-    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-
     @Autowired
     private UserService userService;
 
@@ -23,29 +24,27 @@ public class AuthService {
     private UserRepository userRepository;
 
     @Autowired
+    private AuthValidator validator;
+
+    @Autowired
     private JwtService jwtService;
 
     public AuthResponseDTO login(AuthLoginRequestDTO dto){
-        // UnauthorizedException message
-        String message = "Invalid email or password.";
-
-        // check if the email exists
-        User user = userRepository.findByEmail(dto.email())
-                .orElseThrow(() -> new UnauthorizedException(message));
-
-        // check if the password matches
-        boolean passwordNotMatch = !encoder.matches(dto.password(), user.getPassword());
-        if(passwordNotMatch){
-            throw new UnauthorizedException(message);
+        boolean invalidAuthorization = !validator.checkLoginAuthorization(dto);
+        if(invalidAuthorization){
+            throw new UnauthorizedException("Invalid email or password.");
         }
+
+        User user = userRepository.findByEmail(dto.email()).orElse(null);
 
         return toAuthResponseDTO(user);
     }
 
     public AuthResponseDTO register(UserRequestDTO dto){
-        // check if the email exists
-        if(userRepository.existsByEmail(dto.email())){
-            throw new UnauthorizedException("E-mail already registered.");
+        ValidatorResult result = validator.validateUserRegistration(dto);
+
+        if(result.isInvalid()){
+            throw new ValidationException(result.invalidFieldList());
         }
 
         User user = userService.save(dto);
