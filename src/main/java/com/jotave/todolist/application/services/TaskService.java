@@ -14,7 +14,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class TaskService {
@@ -41,7 +40,7 @@ public class TaskService {
         var result = validator.validateTaskRequestDTO(null, userId, dto);
 
         if(result.isInvalid()){
-            throw new ValidationException(result.getInvalidFieldList());
+            throw new ValidationException(result.invalidFieldList());
         }
 
         // return user if exists
@@ -58,7 +57,7 @@ public class TaskService {
         var result = validator.validateTaskRequestDTO(id, userId, dto);
 
         if(result.isInvalid()){
-            throw new ValidationException(result.getInvalidFieldList());
+            throw new ValidationException(result.invalidFieldList());
         }
 
         mapper.update(task, dto);

@@ -55,7 +55,7 @@ public class TaskValidatorTest {
         var result = validator.validateTaskRequestDTO(null, userId, dto);
 
         assertTrue(result.isInvalid());
-        assertEquals("title", result.getInvalidFieldList().getFirst().name());
+        assertEquals("title", result.invalidFieldList().getFirst().name());
     }
 
     @Test

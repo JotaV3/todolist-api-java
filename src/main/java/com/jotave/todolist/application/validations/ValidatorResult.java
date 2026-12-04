@@ -1,27 +1,19 @@
 package com.jotave.todolist.application.validations;
 
-import lombok.Getter;
-
 import java.util.ArrayList;
 import java.util.List;
 
-@Getter
-public class ValidatorResult {
-    private final List<InvalidField> invalidFieldList;
+public record ValidatorResult(List<InvalidField> invalidFieldList) {
 
-    public ValidatorResult(List<InvalidField> invalidFieldList){
-        this.invalidFieldList = invalidFieldList;
-    }
-
-    public static ValidatorResult newValidationResult(){
+    public static ValidatorResult newValidationResult() {
         return new ValidatorResult(new ArrayList<>());
     }
 
-    public void addInvalidFieldToList(InvalidField invalidField){
+    public void addInvalidFieldToList(InvalidField invalidField) {
         invalidFieldList.add(invalidField);
     }
 
-    public boolean isInvalid(){
+    public boolean isInvalid() {
         return !invalidFieldList.isEmpty();
     }
 }
